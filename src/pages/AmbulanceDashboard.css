@@ -1,0 +1,421 @@
+/* =============== AMBULANCE DASHBOARD =============== */
+.ambulance-dashboard {
+    padding: var(--space-2xl) 0;
+    min-height: 80vh;
+}
+
+/* ─── Stats Row ─── */
+.amb-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.amb-stat-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border-light);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    transition: all var(--transition-base);
+}
+
+.amb-stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.amb-stat-value {
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.amb-stat-label {
+    font-size: var(--font-xs);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+/* ─── Alert Queue ─── */
+.alert-queue-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.alert-queue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.alert-queue-header .left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.alert-queue-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    background: var(--color-high-bg);
+    color: #DC2626;
+    border-radius: var(--radius-full);
+    font-size: var(--font-xs);
+    font-weight: 700;
+}
+
+.alert-queue-badge .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #DC2626;
+    animation: pulse 1.5s infinite;
+}
+
+/* ─── Alert Item ─── */
+.alert-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-border-light);
+    transition: background var(--transition-fast);
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-item:hover {
+    background: #FAFBFC;
+}
+
+.alert-item.dispatched {
+    opacity: 0.6;
+    background: #F8FAFC;
+}
+
+/* Priority Badge */
+.priority-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: var(--font-sm);
+    flex-shrink: 0;
+}
+
+.priority-badge.p1 {
+    background: linear-gradient(135deg, #FEE2E2, #FECACA);
+    color: #DC2626;
+}
+
+.priority-badge.p2 {
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    color: #B45309;
+}
+
+.priority-badge.p3 {
+    background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+    color: #2563EB;
+}
+
+.priority-badge.p4 {
+    background: linear-gradient(135deg, #DCFCE7, #BBF7D0);
+    color: #16A34A;
+}
+
+/* Alert Info */
+.alert-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.alert-info-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: 4px;
+}
+
+.alert-patient-name {
+    font-weight: 700;
+    font-size: var(--font-base);
+}
+
+.alert-symptoms {
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.alert-meta {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: 4px;
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+}
+
+.alert-meta span {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Risk Bar Inline */
+.alert-risk-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 80px;
+}
+
+.alert-risk-value {
+    font-size: var(--font-lg);
+    font-weight: 800;
+}
+
+.alert-risk-bar {
+    width: 70px;
+    height: 6px;
+    background: var(--color-border-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.alert-risk-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+}
+
+/* Action Buttons */
+.alert-actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-shrink: 0;
+}
+
+.alert-actions .btn {
+    padding: 8px 18px;
+    font-size: var(--font-sm);
+    border-radius: var(--radius-sm);
+}
+
+.btn-accept {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+}
+
+.btn-accept:hover {
+    box-shadow: 0 4px 16px rgba(13, 148, 136, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-dispatched {
+    background: var(--color-border-light);
+    color: var(--color-text-muted);
+    border: none;
+    cursor: default;
+}
+
+/* ─── Patient Form (In-Ambulance) ─── */
+.amb-patient-form-card {
+    margin-top: var(--space-xl);
+}
+
+.amb-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+}
+
+.amb-form-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--color-primary-light);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-sm);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-md);
+}
+
+/* ─── Selected Alert ─── */
+.alert-item.selected {
+    background: #F0FDF8;
+    border-left: 3px solid var(--color-primary);
+}
+
+/* ─── Optimized Route Card ─── */
+.amb-route-card {
+    margin-top: var(--space-xl);
+}
+
+.live-badge-amb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-full);
+    font-size: var(--font-xs);
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.live-dot-amb {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    animation: pulse 1.5s infinite;
+}
+
+.route-placeholder {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-xl);
+    color: var(--color-text-muted);
+}
+
+.route-placeholder svg {
+    margin-bottom: var(--space-md);
+    opacity: 0.3;
+}
+
+.route-placeholder h4 {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.route-placeholder p {
+    font-size: var(--font-sm);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+.route-info-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: #F8FAFC;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.route-info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+}
+
+.route-info-item.hospital-dest {
+    color: var(--color-primary-dark);
+}
+
+.route-arrow {
+    color: var(--color-text-muted);
+    font-weight: 700;
+    font-size: var(--font-lg);
+}
+
+.amb-map-container {
+    height: 380px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.route-footer {
+    display: flex;
+    gap: var(--space-xl);
+    padding-top: var(--space-md);
+    margin-top: var(--space-md);
+    border-top: 1px solid var(--color-border-light);
+    flex-wrap: wrap;
+}
+
+.route-footer-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+}
+
+.route-legend-dot {
+    width: 12px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.route-legend-dot.red {
+    background: #EF4444;
+}
+
+.route-legend-dot.teal {
+    background: #0D9488;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+    .amb-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .amb-stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .alert-item {
+        flex-wrap: wrap;
+    }
+
+    .alert-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .amb-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .route-info-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .route-arrow {
+        display: none;
+    }
+}

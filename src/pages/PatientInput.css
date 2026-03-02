@@ -1,0 +1,115 @@
+.patient-input {
+    padding-bottom: var(--space-2xl);
+}
+
+.input-form {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.form-section {
+    padding: var(--space-xl);
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+
+/* ============ INPUT ACTIONS ============ */
+.input-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+.input-action-btn {
+    padding: 10px 20px;
+    font-size: var(--font-sm);
+}
+
+/* ============ VITALS GRID ============ */
+.vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+}
+
+.vital-input-card {
+    text-align: center;
+    padding: var(--space-lg) var(--space-md);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+.vital-input-card:hover,
+.vital-input-card:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08);
+}
+
+.vital-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-sm);
+}
+
+.vital-input-card .form-label {
+    margin-bottom: var(--space-sm);
+}
+
+.vital-input-card .form-input {
+    text-align: center;
+    font-size: var(--font-lg);
+    font-weight: 600;
+    padding: 10px;
+}
+
+.vital-unit {
+    display: block;
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+    margin-top: 6px;
+}
+
+/* ============ LOCATION ============ */
+.location-auto {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* ============ SUBMIT ============ */
+.form-submit {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-lg) 0;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .vitals-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .vitals-grid {
+        grid-template-columns: 1fr;
+    }
+}

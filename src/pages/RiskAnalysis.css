@@ -1,0 +1,134 @@
+.risk-analysis {
+    padding-bottom: var(--space-2xl);
+}
+
+/* ============ DASHBOARD GRID ============ */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+}
+
+/* ============ GAUGE CARD ============ */
+.gauge-card {
+    text-align: center;
+}
+
+.gauge-wrapper {
+    position: relative;
+    width: 220px;
+    height: 130px;
+    margin: var(--space-md) auto;
+    overflow: hidden;
+}
+
+.gauge-center {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.gauge-value {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+}
+
+.gauge-label {
+    font-size: var(--font-sm);
+    color: var(--color-text-muted);
+}
+
+.gauge-footer {
+    margin-top: var(--space-md);
+}
+
+/* ============ CONFIDENCE CARD ============ */
+.confidence-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.confidence-display {
+    text-align: center;
+    margin: var(--space-md) 0;
+}
+
+.confidence-value {
+    font-size: var(--font-4xl);
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1;
+}
+
+.confidence-label {
+    font-size: var(--font-sm);
+    color: var(--color-text-muted);
+    margin-top: 4px;
+}
+
+.confidence-bar {
+    height: 12px;
+    margin: var(--space-md) 0;
+}
+
+.confidence-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.confidence-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+}
+
+/* ============ FEATURE IMPORTANCE ============ */
+.feature-card .card-desc {
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+}
+
+.feature-chart-wrapper {
+    height: 260px;
+}
+
+/* ============ DETERIORATION ============ */
+.deterioration-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-high-bg);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+}
+
+.deterioration-value {
+    color: var(--color-high);
+    font-size: var(--font-xl);
+    margin-left: auto;
+}
+
+.deterioration-chart-wrapper {
+    height: 240px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
